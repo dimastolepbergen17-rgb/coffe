@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Makiato Coffee | Modern Espresso Bar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:#0b0b0b; color:#f3ede8; font-family:'Inter',sans-serif; scroll-behavior:smooth; }
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:#1e1a16; }
+    ::-webkit-scrollbar-thumb { background:#c7a45b; border-radius:12px; }
+    .grain-overlay { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjY1IiBudW1PY3RhdmVzPSIzIiAvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNmKSIgb3BhY2l0eT0iMC4wNiIgLz48L3N2Zz4='); opacity:0.2; z-index:9999; pointer-events:none; }
+    .bg-glow { position:fixed; top:0; left:0; width:100%; height:100%; background:radial-gradient(circle at 20% 30%, rgba(199,164,91,0.08), rgba(0,0,0,0.95)); z-index:-2; }
+    .bg-gradient-dynamic { position:fixed; width:100%; height:100%; background:linear-gradient(125deg,#0c0a09,#1f1914); z-index:-3; }
+    .container { max-width:1300px; margin:0 auto; padding:0 24px; position:relative; z-index:2; }
+    .hero { min-height:90vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:1.8rem; padding:2rem 0; border-bottom:1px solid rgba(199,164,91,0.25); }
+    .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(3rem,10vw,5.8rem); font-weight:600; letter-spacing:-0.02em; background:linear-gradient(135deg,#E9D5A7,#b88b4a); -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:fadeUp 1s ease-out; }
+    .hero p { font-size:1.2rem; letter-spacing:0.2em; text-transform:uppercase; color:#cfba8c; animation:fadeUp 1s ease-out 0.1s both; }
+    .hero .tagline { font-size:1rem; font-weight:300; max-width:600px; color:#bcae8a; animation:fadeUp 1s ease-out 0.2s both; }
+    .btn-group { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin-top:10px; animation:fadeUp 1s ease-out 0.3s both; }
+    .btn { padding:12px 30px; border-radius:60px; font-weight:600; transition:0.25s ease; text-decoration:none; background:rgba(199,164,91,0.12); border:1px solid rgba(199,164,91,0.5); color:#f0e0bc; }
+    .btn-primary { background:#c7a45b; border:none; color:#0c0a09; box-shadow:0 8px 20px rgba(199,164,91,0.2); }
+    .btn-primary:hover { background:#dfbe7a; transform:scale(1.02); box-shadow:0 12px 26px rgba(199,164,91,0.3); }
+    .btn-outline:hover { background:rgba(199,164,91,0.25); border-color:#c7a45b; transform:translateY(-3px); }
+    .section-title { text-align:center; font-size:2.5rem; font-family:'Playfair Display',serif; margin:4rem 0 2rem; position:relative; display:inline-block; width:100%; }
+    .section-title span { background:linear-gradient(120deg,#e7cd92,#b88742); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .section-title:after { content:''; display:block; width:80px; height:2px; background:#c7a45b; margin:12px auto 0; border-radius:4px; }
+    .menu-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:28px; margin:40px 0; }
+    .card { background:rgba(22,20,17,0.7); backdrop-filter:blur(8px); border-radius:32px; padding:24px 20px; transition:all 0.4s cubic-bezier(0.2,0.9,0.4,1.1); border:1px solid rgba(199,164,91,0.2); box-shadow:0 10px 20px -5px rgba(0,0,0,0.5); }
+    .card:hover { transform:translateY(-8px); border-color:rgba(199,164,91,0.6); background:rgba(28,24,20,0.85); box-shadow:0 18px 30px -8px black; }
+    .card h3 { font-size:1.8rem; font-weight:600; color:#f0ddb0; margin-bottom:20px; border-left:4px solid #c7a45b; padding-left:16px; }
+    .menu-item { padding:12px 0; border-bottom:1px dashed rgba(199,164,91,0.3); }
+    .item-name { font-weight:500; letter-spacing:-0.2px; display:block; }
+    .price { font-weight:600; color:#e6c48b; font-size:1.05rem; display:block; margin-top:4px; }
+    .size-row { font-size:0.75rem; color:#cfbc93; margin-top:4px; display:block; }
+    .item-desc { font-size:0.75rem; color:#b89f6e; margin-top:4px; }
+    hr { margin:20px 0; border-color:#2d261d; }
+    .contact-bar { display:flex; flex-wrap:wrap; justify-content:center; gap:32px; margin:40px 0 20px; padding:20px 0; border-top:1px solid rgba(199,164,91,0.2); border-bottom:1px solid rgba(199,164,91,0.2); }
+    .contact-item { display:flex; align-items:center; gap:12px; font-size:1rem; background:rgba(0,0,0,0.4); padding:8px 18px; border-radius:80px; transition:0.2s; }
+    .contact-item i { font-size:1.3rem; color:#c7a45b; }
+    .contact-item a { color:#f3ede8; text-decoration:none; font-weight:500; }
+    .contact-item a:hover { color:#c7a45b; text-decoration:underline; }
+    footer { margin-top:70px; padding:32px 0; text-align:center; border-top:1px solid rgba(199,164,91,0.2); color:#a5916e; font-size:0.8rem; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width:780px) { .container { padding:0 20px; } .card h3 { font-size:1.5rem; } .contact-bar { gap:16px; } .contact-item { font-size:0.85rem; padding:6px 12px; } }
+    .signature { font-family:'Playfair Display',serif; font-style:italic; text-align:center; margin-top:20px; color:#ba9553; }
+  </style>
+</head>
+<body>
+<div class="bg-gradient-dynamic"></div>
+<div class="bg-glow"></div>
+<div class="grain-overlay"></div>
+<div class="container">
+  <!-- HERO -->
+  <div class="hero">
+    <h1>MAKIATO <span style="font-weight:300;">COFFEE</span></h1>
+    <p>MODERN ESPRESSO BAR</p>
+    <div class="tagline">• аромат, который вдохновляет • смесь традиций и современности •</div>
+    <div class="btn-group">
+      <a href="#menu-coffee" class="btn btn-primary"><i class="fas fa-mug-hot"></i> Кофе</a>
+      <a href="#special" class="btn btn-outline"><i class="fas fa-cocktail"></i> Лимонады</a>
+      <a href="#food" class="btn btn-outline"><i class="fas fa-utensils"></i> Еда</a>
+      <a href="#reviews" class="btn btn-outline"><i class="fas fa-star"></i> Отзывы</a>
+      <a href="#contacts" class="btn btn-outline"><i class="fas fa-address-card"></i> Наши контакты</a>
+    </div>
+  </div>
+
+  <!-- КОНТАКТЫ -->
+  <div class="contact-bar" id="contacts">
+    <div class="contact-item">
+      <i class="fas fa-map-marker-alt"></i>
+      <a href="https://2gis.kz/search/%D0%96%D0%B0%D0%BC%D0%B1%D1%8B%D0%BB%D0%B0%20%D0%96%D0%B0%D0%B1%D0%B0%D0%B5%D0%B2%D0%B0%20159" target="_blank" rel="noopener noreferrer">
+        Жамбыла Жабаева 159
+      </a>
+    </div>
+    <div class="contact-item">
+      <i class="fab fa-whatsapp" style="color:#25D366;"></i>
+      <a href="https://wa.me/77080097435" target="_blank" rel="noopener noreferrer">+7 708 009 7435</a>
+    </div>
+    <div class="contact-item">
+      <i class="fab fa-instagram"></i>
+      <a href="https://instagram.com/makiatocoffee.03" target="_blank" rel="noopener noreferrer">@makiatocoffee.03</a>
+    </div>
+    <div class="contact-item">
+      <i class="fas fa-clock"></i>
+      <span>08:00 – 21:00</span>
+    </div>
+  </div>
+
+  <!-- КОФЕ -->
+  <div id="menu-coffee">
+    <div class="section-title"><span>КОФЕ</span></div>
+    <div class="menu-grid">
+      <div class="card"><h3><i class="fas fa-heart" style="color:#c7a45b;"></i> КЛАССИКА</h3>
+        <div class="menu-item"><span class="item-name">ДОППИО (двойной эспрессо)</span><span class="price">690 тг</span></div>
+        <div class="menu-item"><span class="item-name">ФЛЭТ-УАЙТ</span><span class="price">890 тг</span><span class="size-row">250 мл</span><span class="item-desc">эспрессо, молоко</span></div>
+        <div class="menu-item"><span class="item-name">АМЕРИКАНО</span><span class="price">690 тг</span><span class="size-row">250 мл</span><span class="price">890 тг</span><span class="size-row">350 мл</span><span class="item-desc">эспрессо, вода</span></div>
+        <div class="menu-item"><span class="item-name">КАПУЧИНО</span><span class="price">890 тг</span><span class="size-row">350 мл</span><span class="price">1090 тг</span><span class="size-row">450 мл</span><span class="item-desc">эспрессо, молоко, молочная пена</span></div>
+        <div class="menu-item"><span class="item-name">ЛАТТЕ</span><span class="price">890 тг</span><span class="size-row">350 мл</span><span class="price">1090 тг</span><span class="size-row">450 мл</span><span class="item-desc">эспрессо, молоко</span></div>
+        <div class="menu-item"><span class="item-name">РАФ</span><span class="price">1290 тг</span><span class="size-row">350 мл</span><span class="price">1590 тг</span><span class="size-row">450 мл</span><span class="item-desc">эспрессо, сливки, ванильный сироп</span></div>
+      </div>
+      <div class="card"><h3><i class="fas fa-cocktail" style="color:#e67e22;"></i> БАМБЛ КОФЕ</h3>
+        <div class="menu-item"><span class="item-name">🍊 АПЕЛЬСИНОВЫЙ</span><span class="price">1490 тг</span><span class="item-desc">апельсиновый сок, двойной шот, сироп карамель, лёд · 400 мл</span></div>
+        <div class="menu-item"><span class="item-name">🍇 ГРАНАТОВЫЙ</span><span class="price">1490 тг</span><span class="item-desc">гранатовый сок, двойной шот, сироп кокос, лёд · 400 мл</span></div>
+      </div>
+      <div class="card"><h3><i class="fas fa-snowflake"></i> ICE COFFEE</h3>
+        <div class="menu-item"><span class="item-name">АЙС АМЕРИКАНО</span><span class="price">890 тг</span><span class="size-row">300 мл</span><span class="item-desc">эспрессо, вода, лёд</span></div>
+        <div class="menu-item"><span class="item-name">АЙС ЛАТТЕ</span><span class="price">990 тг</span><span class="size-row">300 мл</span><span class="price">1190 тг</span><span class="size-row">400 мл</span><span class="item-desc">эспрессо, молоко, лёд, сироп</span></div>
+        <div class="menu-item"><span class="item-name">АЙС КАПУЧИНО</span><span class="price">990 тг</span><span class="size-row">300 мл</span><span class="price">1190 тг</span><span class="size-row">400 мл</span><span class="item-desc">эспрессо, молоко, лёд, сироп</span></div>
+        <hr>
+        <div class="menu-item"><span class="item-name">АЙС ЛАТТЕ СИННАБОН</span><span class="price">1090 тг</span><span class="size-row">300 мл</span><span class="price">1290 тг</span><span class="size-row">400 мл</span><span class="item-desc">эспрессо, молоко, лёд, сгущенка, корица, синнабон</span></div>
+        <div class="menu-item"><span class="item-name">АЙС КАПУЧИНО СИННАБОН</span><span class="price">1090 тг</span><span class="size-row">300 мл</span><span class="price">1290 тг</span><span class="size-row">400 мл</span><span class="item-desc">эспрессо, молоко, лёд, сгущенка, корица, синнабон</span></div>
+      </div>
+      <div class="card"><h3><i class="fas fa-mug-hot"></i> НАСТРОЕНИЕ</h3>
+        <div class="menu-item"><span class="item-name">☕ КАКАО</span><span class="price">590 тг</span><span class="size-row">250 мл</span><span class="price">690 тг</span><span class="size-row">350 мл</span><span class="price">790 тг</span><span class="size-row">450 мл</span><span class="item-desc">какао, молоко, сахар</span></div>
+        <hr>
+        <div class="menu-item"><span class="item-name">🍯 ДОБАВКИ: СИРОПЫ</span><span class="price">100 тг</span><span class="size-row">20 мл</span><span class="price">150 тг</span><span class="size-row">30 мл</span></div>
+        <div class="size-row">карамель, солёная карамель, ваниль, кокос, шоколад, лесной орех, поп-корн, айриш крем, гренадин, банан, тирамису</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЛИМОНАДЫ И МИЛКШЕЙКИ -->
+  <div id="special">
+    <div class="section-title"><span>ЛИМОНАДЫ &amp; МИЛКШЕЙКИ</span></div>
+    <div class="menu-grid">
+      <div class="card"><h3><i class="fas fa-lemon"></i> ЛИМОНАД · 400 мл</h3>
+        <div class="menu-item"><span class="item-name">🍃 Мохито</span><span class="price">1190 тг</span></div>
+        <div class="menu-item"><span class="item-name">🥝 Киви-Яблоко</span><span class="price">1190 тг</span></div>
+        <div class="menu-item"><span class="item-name">🥭 Манго-Маракуя</span><span class="price">1190 тг</span></div>
+        <div class="menu-item"><span class="item-name">🍓 Клубника-Лайм</span><span class="price">1190 тг</span></div>
+      </div>
+      <div class="card"><h3><i class="fas fa-ice-cream"></i> МИЛКШЕЙК · 400 мл</h3>
+        <div class="menu-item"><span class="item-name">🍦 Ванильный</span><span class="price">1390 тг</span></div>
+        <div class="menu-item"><span class="item-name">🍪 Орео</span><span class="price">1590 тг</span></div>
+        <div class="menu-item"><span class="item-name">🍓 Клубничный</span><span class="price">1590 тг</span></div>
+        <div class="menu-item"><span class="item-name">🍌 Банановый</span><span class="price">1590 тг</span></div>
+        <div class="menu-item"><span class="item-name">☕ Кофейный</span><span class="price">1590 тг</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЕДА -->
+  <div id="food">
+    <div class="section-title"><span>ЕДА</span></div>
+    <div class="menu-grid">
+      <div class="card">
+        <img src="https://i.ibb.co/WpjHJ6SD/2026-06-19-130911.png" alt="Бургер" style="width:100%; height:200px; object-fit:cover; border-radius:24px; margin-bottom:15px;">
+        <h3>🍔 Бургер с курицей</h3>
+        <div class="menu-item"><span class="item-name">Куриный бургер с соусом</span><span class="price">1350 тг</span><span class="item-desc">сочная куриная котлета, свежие овощи, соус</span></div>
+      </div>
+      <div class="card">
+        <img src="https://i.ibb.co/YBdn4Rqk/2026-06-19-130746.png" alt="Штрудель" style="width:100%; height:200px; object-fit:cover; border-radius:24px; margin-bottom:15px;">
+        <h3>🥧 Яблочный штрудель</h3>
+        <div class="menu-item"><span class="item-name">Штрудель с яблоком</span><span class="price">1090 тг</span><span class="item-desc">хрустящее тесто, начинка из яблок с корицей</span></div>
+      </div>
+      <div class="card">
+        <img src="https://i.ibb.co/2067dfRk/2026-06-19-130646.png" alt="Синабон" style="width:100%; height:200px; object-fit:cover; border-radius:24px; margin-bottom:15px;">
+        <h3>🍥 Синабон</h3>
+        <div class="menu-item"><span class="item-name">Коричная булочка с глазурью</span><span class="price">1090 тг</span><span class="item-desc">мягкая булочка, сливочная глазурь, корица</span></div>
+      </div>
+      <div class="card">
+        <img src="https://i.ibb.co/3mYQC2Q5/2026-06-19-131041.png" alt="Круассаны" style="width:100%; height:200px; object-fit:cover; border-radius:24px; margin-bottom:15px;">
+        <h3>🥐 Круассаны</h3>
+        <div class="menu-item"><span class="item-name">Круассан с курицей</span><span class="price">1490 тг</span><span class="item-desc">слоёное тесто, сливочное масло, хрустящая корочка, помидор, копченая курица</span></div>
+      </div>
+      <div class="card">
+        <img src="https://i.ibb.co/fGMWKT1b/2026-06-19-132818.png" alt="Пицца" style="width:100%; height:200px; object-fit:cover; border-radius:24px; margin-bottom:15px;">
+        <h3>🍕 Пицца</h3>
+        <div class="menu-item"><span class="item-name">Пицца (ассорти)</span><span class="price">590 тг</span><span class="item-desc">тонкое тесто, томатный соус, сыр, начинка</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ОТЗЫВЫ -->
+  <div id="reviews">
+    <div class="section-title"><span>ОТЗЫВЫ</span></div>
+    <div class="menu-grid">
+      <div class="card" style="text-align:left;"><div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;"><span style="font-size:2rem; color:#c7a45b;">★★★★★</span><span style="font-weight:600; font-size:1.2rem;">Алёна Оськина</span></div><p style="font-style:italic; color:#d4c9b0;">«Живу в соседнем доме, очень рада, что рядом открыли такое заведение. Очень вкусные напитки, свежая выпечка и приятный персонал. Процветания!»</p></div>
+      <div class="card" style="text-align:left;"><div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;"><span style="font-size:2rem; color:#c7a45b;">★★★★★</span><span style="font-weight:600; font-size:1.2rem;">Алихан Амангельды</span></div><p style="font-style:italic; color:#d4c9b0;">«Был сегодня в этой кофейне — вайб просто топ. Бариста дружелюбные, кофе ароматный, десерты исчезают быстрее, чем я успеваю их сфоткать. Отдельное спасибо за плейлист!»</p></div>
+      <div class="card" style="text-align:left;"><div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;"><span style="font-size:2rem; color:#c7a45b;">★★★★★</span><span style="font-weight:600; font-size:1.2rem;">Ares YT</span></div><p style="font-style:italic; color:#d4c9b0;">«Шикарный кофе, свежая выпечка. Очень домашняя атмосфера. Прекрасное обслуживание.»</p></div>
+    </div>
+  </div>
+
+  <!-- ПРЕИМУЩЕСТВА -->
+  <div class="section-title"><span>ОЩУТИ ПРЕИМУЩЕСТВО</span></div>
+  <div class="menu-grid" style="margin-bottom:20px;">
+    <div class="card" style="text-align:center;">
+        <i class="fas fa-seedling" style="font-size:2.5rem; color:#c7a45b;"></i>
+        <h3 style="margin:15px 0;">Зерна Direct Trade</h3>
+        <p>100% арабика, свежая обжарка каждые 5 дней.</p>
+    </div>
+    <div class="card" style="text-align:center;">
+        <i class="fas fa-magic" style="font-size:2.5rem; color:#c7a45b;"></i>
+        <h3 style="margin:15px 0;">Атмосфера</h3>
+        <p>Интерьер, музыка, свет — каждая деталь для твоего кофе.</p>
+    </div>
+  </div>
+
+  <!-- ФУТЕР -->
+  <footer>
+    <p><i class="fas fa-heart" style="color:#c7a45b;"></i> Спасибо, что выбираете нас <i class="fas fa-heart" style="color:#c7a45b;"></i></p>
+    <p style="margin-top:12px;">MAKIATO COFFEE | Ежедневно 08:00 – 21:00</p>
+    <p class="signature">«Кофе — это искусство, доступное каждому»</p>
+    <div style="margin-top:20px;"><i class="fab fa-instagram"></i>  <i class="fab fa-telegram"></i>  <i class="fab fa-whatsapp"></i></div>
+  </footer>
+</div>
+<script>
+  const cards = document.querySelectorAll('.card');
+  const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateY(0)'; } }); }, { threshold:0.1 });
+  cards.forEach(card => { card.style.opacity = '0'; card.style.transform = 'translateY(20px)'; card.style.transition = 'opacity 0.5s ease, transform 0.5s ease'; observer.observe(card); });
+</script>
+</body>
+</html>
